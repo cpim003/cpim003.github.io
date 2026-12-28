@@ -1,0 +1,634 @@
+/* ===== 色彩與字體變數 ===== */
+:root {
+  --sage:   #A8B8A0;  /* header */
+  --cream:  #FAF6EC;  /* main / footer 文字 */
+  --plum:   #6B6079;  /* footer */
+  --forest: #2F4A3C;  /* 文字 */
+  --gold:   #F6C767;  /* 星星 */
+  --font-display: "Bungee", "Lilita One", "Noto Sans TC", sans-serif;
+  --font-hand: "Handlee", "Noto Sans TC", cursive;
+  --font-label: "Lilita One", "Noto Sans TC", sans-serif;
+  --font-mono: "Space Mono", "Ubuntu Mono", monospace;
+  --header-w: 350px;
+  --footer-h: 80px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0 auto;
+  max-width: 1280px;
+  display: grid;
+  grid-template-columns: var(--header-w) 1fr;
+  grid-template-rows: 1fr var(--footer-h);
+  background: var(--cream);
+  color: var(--forest);
+  font-family: "Ubuntu", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+img { display: block; }
+
+a:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ===== header（左側，貫穿整個高度） ===== */
+header {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  background: var(--sage) url("img/header.png") no-repeat left top / 100% 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 50px 0 40px 0;
+  overflow-y: auto;
+}
+
+.logo { align-self: center; }
+.logo img { width: 221px; height: 221px; }
+
+/* ===== nav：menu.svg 當底圖，上方疊透明連結 ===== */
+nav {
+  position: relative;
+  width: 270px;
+  aspect-ratio: 270 / 341;
+  margin: 84px 0 0 30px;
+  flex: none;
+}
+.menu-art { width: 100%; height: 100%; }
+
+nav a {
+  position: absolute;
+  left: 0;
+  width: 66%;
+  height: 10.5%;
+  border-radius: 6px;
+}
+nav a:hover,
+nav a[aria-current="page"] { background: rgba(250, 246, 236, .28); }
+nav a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.n1 { top: 0; }
+.n2 { top: 14%; }
+.n3 { top: 29.3%; }
+.n4 { top: 44.6%; }
+
+/* ===== 底部標語 ===== */
+.slogan {
+  order: 3;
+  position: relative;
+  margin: auto 0 0;
+  align-self: center;
+  padding: 0 4px 2px 22px;
+  font-size: 15px;
+  border-bottom: 1px solid #C2A56A;
+}
+.slogan .star {
+  position: absolute;
+  right: -30px;
+  top: 50%;
+  transform: translateY(-60%);
+  width: 24px;
+  height: 24px;
+}
+
+/* ===== main（專長頁面） ===== */
+main.skills {
+  grid-column: 2;
+  grid-row: 1;
+  background: var(--cream) url("img/main.png") no-repeat left top / cover;
+  overflow-y: auto;
+  padding: 28px 34px 30px;
+}
+
+.skills-container {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.skills-header {
+  margin-bottom: 18px;
+}
+
+.skills-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.15;
+  letter-spacing: .04em;
+  color: var(--cream);
+  -webkit-text-stroke: 2.5px var(--forest);
+  paint-order: stroke fill;
+  text-shadow:
+    -1px 1px 0 var(--forest),
+    -2px 2px 0 var(--forest),
+    -3px 3px 0 var(--forest),
+    -4px 4px 0 var(--forest);
+}
+
+.skills-subtitle {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--forest);
+}
+
+.skills-desc {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--forest);
+  max-width: 680px;
+}
+
+/* ===== 四大星球網格（桌機：4 欄並排） ===== */
+.planets-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.planet-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.mini-planet-top {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.mini-planet-top img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  transition: transform .3s ease;
+}
+
+.planet-item:hover .mini-planet-top img {
+  transform: translateY(-4px) rotate(6deg);
+}
+
+.planet-card {
+  position: relative;
+  flex: 1;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 12px rgba(47, 74, 60, 0.08);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.planet-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(47, 74, 60, 0.14);
+}
+
+/* 各卡片預設底色（圖片載入前或高度延伸時完美銜接） */
+.planet-design .planet-card    { background-color: #C4E8D5; }
+.planet-digital .planet-card   { background-color: #A2C0FB; }
+.planet-spiritual .planet-card { background-color: #C7BAEB; }
+.planet-lifestyle .planet-card { background-color: #FCE299; }
+
+.card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.card-body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 205px 14px 16px;
+  color: #1F352A;
+}
+
+.planet-num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: .05em;
+  margin-bottom: 2px;
+}
+
+.planet-design .planet-num    { color: #3D8A66; }
+.planet-digital .planet-num   { color: #2D5BB8; }
+.planet-spiritual .planet-num { color: #543D99; }
+.planet-lifestyle .planet-num { color: #A67518; }
+
+.planet-name {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.25;
+  color: #1A2E24;
+}
+
+.planet-cat {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 10px;
+  line-height: 1.3;
+  opacity: .85;
+}
+
+.planet-lead {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1.38;
+}
+
+.planet-detail {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.42;
+  opacity: .9;
+}
+
+.card-bottom {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.planet-tags {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tag,
+.explore-btn {
+  display: block;
+  width: 100%;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+}
+
+/* 01 綠卡片標籤與按鈕 */
+.planet-design .tag         { background: #9FD4B8; color: #1E4D36; }
+.planet-design .explore-btn { background: #77BE98; color: #FFFFFF; }
+.planet-design .explore-btn:hover { background: #5FA982; }
+
+/* 02 藍卡片標籤與按鈕 */
+.planet-digital .tag         { background: #7CA4F7; color: #163375; }
+.planet-digital .explore-btn { background: #4F80EB; color: #FFFFFF; }
+.planet-digital .explore-btn:hover { background: #3A6BD6; }
+
+/* 03 紫卡片標籤與按鈕 */
+.planet-spiritual .tag         { background: #A28EE0; color: #2D1B69; }
+.planet-spiritual .explore-btn { background: #7B61CC; color: #FFFFFF; }
+.planet-spiritual .explore-btn:hover { background: #664BB8; }
+
+/* 04 黃卡片標籤與按鈕 */
+.planet-lifestyle .tag         { background: #F5C96B; color: #5E3F08; }
+.planet-lifestyle .explore-btn { background: #E3AC3B; color: #FFFFFF; }
+.planet-lifestyle .explore-btn:hover { background: #CC9627; }
+
+.explore-btn {
+  transition: background-color .2s, transform .2s;
+}
+.explore-btn:hover {
+  transform: translateX(2px);
+}
+
+/* 手機版卡片內小星球：桌機與平板隱藏 */
+.mini-planet-mobile { display: none; }
+
+/* ===== footer ===== */
+footer {
+  grid-column: 2;
+  grid-row: 2;
+  background: var(--plum) url("img/footer.png") no-repeat left top / 100% 100%;
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px 0 44px;
+}
+
+.contact { display: flex; align-items: center; gap: 36px; }
+.contact li { display: flex; align-items: center; gap: 12px; }
+.contact a { font-size: 20px; letter-spacing: .02em; }
+.contact a:hover { text-decoration: underline; }
+
+.social { display: flex; align-items: center; gap: 24px; }
+.social img { height: 36px; width: auto; transition: transform .2s; }
+.social a:hover img { transform: translateY(-3px); }
+
+.menu-toggle { display: none; }
+
+
+/* =====================================================
+   平板（601–1024px）：上方列 + 漢堡選單 + 2x2 星球卡片
+   ===================================================== */
+@media (max-width: 1024px) {
+  :root { --bar-h: 100px; --footer-h: 80px; }
+
+  body {
+    grid-template-columns: 1fr;
+    grid-template-rows: var(--bar-h) 1fr var(--footer-h);
+    height: 100vh;
+    height: 100dvh;
+  }
+  body.menu-open { overflow: hidden; }
+
+  /* --- 上方列 --- */
+  header {
+    grid-column: 1;
+    grid-row: 1;
+    position: relative;
+    z-index: 20;
+    height: var(--bar-h);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 44px 0 36px;
+    overflow: visible;
+  }
+  .logo { align-self: center; }
+  .logo img { width: 100px; height: 100px; }
+
+  .slogan {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    padding: 0 0 2px 22px;
+    font-size: 20px;
+    white-space: nowrap;
+  }
+
+  nav { display: none; }
+
+  /* --- 漢堡按鈕 --- */
+  .menu-toggle {
+    display: block;
+    position: absolute;
+    right: 44px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .menu-toggle span {
+    display: block;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--forest);
+    transition: transform .25s, opacity .2s;
+  }
+  .menu-toggle span + span { margin-top: 12px; }
+
+  /* --- 選單展開 --- */
+  header.is-open {
+    --logo-x: 142px;
+    --nav-x: 172px;
+    position: fixed;
+    inset: 0 0 var(--footer-h) 0;
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 64px 0 40px;
+    overflow-y: auto;
+  }
+  header.is-open .logo { align-self: flex-start; margin-left: var(--logo-x); }
+  header.is-open .logo img { width: 221px; height: 221px; }
+  header.is-open nav { display: block; margin: 130px 0 0 var(--nav-x); }
+  header.is-open .slogan {
+    order: 3;
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    align-self: center;
+    margin: auto 0 0;
+    padding-top: 30px;
+    font-size: 19px;
+  }
+  header.is-open .menu-toggle { top: calc(var(--bar-h) / 2); }
+  header.is-open .menu-toggle span:nth-child(1) { transform: translateY(15px) rotate(45deg); }
+  header.is-open .menu-toggle span:nth-child(2) { opacity: 0; }
+  header.is-open .menu-toggle span:nth-child(3) { transform: translateY(-15px) rotate(-45deg); }
+
+  /* --- 內容區（平板版：2 欄 x 2 列） --- */
+  main.skills {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 36px 56px 48px;
+  }
+
+  .skills-header {
+    margin-bottom: 28px;
+  }
+
+  .skills-title {
+    font-size: 38px;
+    margin-bottom: 12px;
+  }
+
+  .skills-subtitle,
+  .skills-desc {
+    font-size: 15px;
+  }
+
+  .planets-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 28px;
+  }
+
+  .mini-planet-top {
+    height: 68px;
+    margin-bottom: 14px;
+  }
+
+  .mini-planet-top img {
+    width: 62px;
+    height: 62px;
+  }
+
+  .card-body {
+    padding: 295px 22px 22px;
+  }
+
+  .planet-num { font-size: 13px; }
+  .planet-name { font-size: 20px; margin-bottom: 6px; }
+  .planet-cat { font-size: 12px; margin-bottom: 8px; }
+  .planet-lead { font-size: 14px; margin-bottom: 8px; }
+  .planet-detail { font-size: 13px; margin-bottom: 16px; }
+
+  .planet-tags { gap: 7px; }
+  .tag,
+  .explore-btn {
+    padding: 6px 14px;
+    font-size: 12.5px;
+  }
+
+  /* --- footer --- */
+  footer {
+    grid-column: 1;
+    grid-row: 3;
+    height: var(--footer-h);
+    padding: 0 24px;
+  }
+  .contact { gap: 32px; }
+  .contact li { gap: 10px; }
+  .contact a { font-size: 18px; }
+  .contact img[alt="電話"] { height: 28px; width: auto; }
+  .social { gap: 22px; }
+  .social img { height: 36px; }
+}
+
+
+/* =====================================================
+   手機（≤600px）：單欄直排 + 小星球移入卡片右下角
+   ===================================================== */
+@media (max-width: 600px) {
+  :root { --bar-h: 70px; --footer-h: 100px; }
+
+  header { padding: 0 14px 0 0; }
+  .logo img { width: 70px; height: 70px; }
+  .slogan { font-size: 16px; padding-left: 20px; }
+
+  .menu-toggle { right: 14px; width: 36px; }
+  .menu-toggle span + span { margin-top: 9px; }
+
+  header.is-open {
+    --logo-x: calc(50% - 110px);
+    --nav-x: calc(50% - 87px);
+    padding: 28px 0 24px;
+  }
+  header.is-open .menu-toggle span:nth-child(1) { transform: translateY(12px) rotate(45deg); }
+  header.is-open .menu-toggle span:nth-child(3) { transform: translateY(-12px) rotate(-45deg); }
+  header.is-open nav { margin-top: 70px; }
+  header.is-open .slogan { font-size: 16px; }
+
+  /* --- 內容區（手機版：單欄直排） --- */
+  main.skills {
+    padding: 22px 24px 36px;
+  }
+
+  .skills-header {
+    margin-bottom: 20px;
+  }
+
+  .skills-title {
+    font-size: 26px;
+    margin-bottom: 8px;
+    -webkit-text-stroke-width: 1.8px;
+    text-shadow:
+      -1px 1px 0 var(--forest),
+      -2px 2px 0 var(--forest),
+      -3px 3px 0 var(--forest);
+  }
+
+  .skills-subtitle,
+  .skills-desc {
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .planets-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  /* 隱藏卡片上方的小星球，改顯示在卡片內右下角 */
+  .mini-planet-top { display: none; }
+
+  .card-body {
+    padding: 270px 18px 18px;
+  }
+
+  .planet-num { font-size: 11.5px; }
+  .planet-name { font-size: 18px; margin-bottom: 4px; }
+  .planet-cat { font-size: 11px; margin-bottom: 6px; }
+  .planet-lead { font-size: 13px; margin-bottom: 6px; }
+  .planet-detail { font-size: 12px; margin-bottom: 14px; }
+
+  .planet-tags {
+    max-width: 145px;
+    gap: 6px;
+  }
+
+  .tag,
+  .explore-btn {
+    padding: 5px 12px;
+    font-size: 11px;
+  }
+
+  .mini-planet-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 72px;
+    height: 72px;
+  }
+
+  .mini-planet-mobile img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* --- footer：兩列 --- */
+  footer {
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    padding: 0 10px;
+  }
+  .contact { gap: 22px; justify-content: center; }
+  .contact li { gap: 8px; }
+  .contact a { font-size: 14px; }
+  .contact img[alt="電話"] { height: 27px; }
+  .contact img[alt="電子郵件"] { height: 25px; width: auto; }
+  .social { gap: 24px; }
+  .social img { height: 30px; }
+}
+
+/* 減少動態偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle span, .social img, .mini-planet-top img, .planet-card, .explore-btn { transition: none; }
+}

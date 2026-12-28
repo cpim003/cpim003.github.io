@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>關於我｜茶茶的創作宇宙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo+Black&family=Bungee&family=Crimson+Pro:wght@400;600;700&family=Handlee&family=Lilita+One&family=Noto+Sans+TC:wght@400;500;700&family=Poppins:wght@400;500&family=Roboto+Mono:wght@500;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 左側（桌機）／上方（平板、手機）：logo + 選單 -->
+  <header>
+    <a class="logo" href="index.html">
+      <img src="svg/logo.svg" alt="chacha 茶茶的創作宇宙 logo">
+    </a>
+
+    <p class="slogan"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 9L23 6l-7 6 7 6-8.8-3L12 24l-2.2-9L1 18l7-6-7-6 8.8 3z" fill="#F6C767"/></svg>茶茶的創作宇宙</p>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="site-nav" aria-label="主選單">
+      <img class="menu-art" src="svg/menu.svg" alt="">
+      <ul>
+        <li><a class="n1" href="index.html"><span>首頁 Home</span></a></li>
+        <li><a class="n2" href="about.html" aria-current="page"><span>關於我 About</span></a></li>
+        <li><a class="n3" href="skills.html"><span>專長 Skills</span></a></li>
+        <li><a class="n4" href="contact.html"><span>聯絡合作 Contact</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 內容區 -->
+  <main class="about">
+    <div class="page">
+      <!-- 背景裝飾（純圖，與文字分開） -->
+      <div class="about-deco" aria-hidden="true">
+        <div class="deco-desk"></div>
+        <div class="deco-top"></div>
+        <div class="deco-bottom"></div>
+        <span class="deco-sprite sp-island"></span>
+        <span class="deco-sprite sp-globe"></span>
+        <span class="deco-sprite sp-saturn"></span>
+        <span class="deco-sprite sp-mandala"></span>
+      </div>
+
+      <div class="about-head">
+        <h1 class="about-title">About Chacha</h1>
+        <img class="portrait" src="img/005.png" alt="Chacha 的插畫頭像" width="198" height="198">
+      </div>
+
+      <h2 class="lede">
+        <span>Designer? Artist?</span> <span>Reader of cards?</span> <span>Dessert maker?</span>
+        <span class="lede-2">All of the above.</span>
+      </h2>
+
+      <p class="intro">
+        Hi, I’m Chacha.<br class="m-br"> I make things:<br class="m-br"> objects you can hold, images that move, desserts you can taste,<br class="m-br"> and stories hidden in symbols.<br class="m-br"> I don’t stay in one lane,<br class="m-br"> because ideas don’t either.
+      </p>
+
+      <section class="block block-philosophy">
+        <h3>My Philosophy：</h3>
+        <p>Every piece starts as a tiny spark.<br class="m-br"> My job is to turn that spark into something beautiful, meaningful, and useful, whether it’s a mug, an animation, a tarot spread, or a cake.</p>
+      </section>
+
+      <section class="block block-style">
+        <h3>My Style：</h3>
+        <p class="strong">Natural, calm and a little mysterious.<br class="m-br"> I love soft colors, plants, light and quiet details.</p>
+      </section>
+
+      <section class="block block-do">
+        <h3>What I Do：</h3>
+        <ul class="do-list">
+          <li><strong>Design Planet</strong>: <span>Creative products, laser engraving and custom pieces.</span></li>
+          <li><strong>Digital Art Planet</strong>: <span>AI imagery, motion video, animation and characters.</span></li>
+          <li><strong>Spiritual Planet</strong>: <span>Tarot, the I Ching and the symbols of everyday life.</span></li>
+          <li><strong>Lifestyle Planet</strong>: <span>Desserts, crafts, nature, animals and travel.</span></li>
+        </ul>
+      </section>
+
+      <section class="block block-love">
+        <h3>Things I Love：</h3>
+        <p class="strong">Tarot / I Ching / Laser engraving / AI video / Desserts / Plants / Animals / Travel</p>
+      </section>
+
+      <!-- 八個手繪小圖：001 + 002 各四個（桌機一列、平板一列、手機兩列） -->
+      <div class="icons" aria-hidden="true">
+        <img src="img/001.png" alt="" width="707" height="155">
+        <img src="img/002.png" alt="" width="707" height="152">
+      </div>
+    </div>
+  </main>
+
+  <!-- 底部：聯絡資訊 + 社群 -->
+  <footer>
+    <ul class="contact">
+      <li>
+        <img src="svg/Tel.svg" alt="電話" width="34" height="30">
+        <a href="tel:9999999999">9999999999</a>
+      </li>
+      <li>
+        <img src="svg/mail.svg" alt="電子郵件" width="40" height="30">
+        <a href="mailto:arola0003@gmail.com">arola0003@gmail.com</a>
+      </li>
+    </ul>
+
+    <ul class="social">
+      <li><a href="#" aria-label="LINE"><img src="svg/ling.svg" alt="" width="41" height="40"></a></li>
+      <li><a href="#" aria-label="Facebook"><img src="svg/FB.svg" alt="" width="41" height="40"></a></li>
+      <li><a href="#" aria-label="Instagram"><img src="svg/IG.svg" alt="" width="40" height="40"></a></li>
+      <li><a href="#" aria-label="Threads"><img src="svg/TD.svg" alt="" width="34" height="40"></a></li>
+    </ul>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

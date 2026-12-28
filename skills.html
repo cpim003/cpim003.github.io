@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>專長｜茶茶的創作宇宙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo+Black&family=Bungee&family=Crimson+Pro:wght@400;600;700&family=Handlee&family=Lilita+One&family=Noto+Sans+TC:wght@400;500;700&family=Poppins:wght@400;500&family=Roboto+Mono:wght@500;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 左側（桌機）／上方（平板、手機）：logo + 選單 -->
+  <header>
+    <a class="logo" href="index.html">
+      <img src="svg/logo.svg" alt="chacha 茶茶的創作宇宙 logo">
+    </a>
+
+    <p class="slogan"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 9L23 6l-7 6 7 6-8.8-3L12 24l-2.2-9L1 18l7-6-7-6 8.8 3z" fill="#F6C767"/></svg>茶茶的創作宇宙</p>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="site-nav" aria-label="主選單">
+      <img class="menu-art" src="svg/menu.svg" alt="">
+      <ul>
+        <li><a class="n1" href="index.html"><span>首頁 Home</span></a></li>
+        <li><a class="n2" href="about.html"><span>關於我 About</span></a></li>
+        <li><a class="n3" href="skills.html" aria-current="page"><span>專長 Skills</span></a></li>
+        <li><a class="n4" href="contact.html"><span>聯絡合作 Contact</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 內容區 -->
+  <main class="skills">
+    <div class="page">
+      <div class="skills-head">
+        <h1 class="page-title">Skills</h1>
+        <p class="skills-sub">Four planets, four ways to create.</p>
+        <p class="skills-desc">I move between design, digital art, spiritual exploration and everyday craft. Each planet is a different way I turn ideas into something real. Choose one to explore.</p>
+      </div>
+
+      <div class="planets">
+        <article class="planet planet-design" id="design">
+          <img class="planet-mini" src="svg/planet-1-design.svg" alt="" width="900" height="1000">
+          <div class="planet-card">
+            <img class="planet-art" src="img/skills-card-1-design.png" alt="" width="680" height="1360">
+            <div class="planet-body">
+              <span class="planet-num">01</span>
+              <h2 class="planet-name">Design Planet</h2>
+              <p class="planet-cat">Design &amp; Creative Products</p>
+              <p class="planet-lead">Ideas you can hold in your hands.</p>
+              <p class="planet-detail">Mugs, charms, pins and laser-engraved custom pieces.</p>
+              <ul class="planet-tags">
+                <li>Product design</li><li>Laser engraving</li><li>Packaging</li>
+                <li><a class="explore" href="#">Explore →</a></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="planet planet-digital" id="digital">
+          <img class="planet-mini" src="svg/planet-2-digital.svg" alt="" width="900" height="1000">
+          <div class="planet-card">
+            <img class="planet-art" src="img/skills-card-2-digital.png" alt="" width="680" height="1360">
+            <div class="planet-body">
+              <span class="planet-num">02</span>
+              <h2 class="planet-name">Digital Art Planet</h2>
+              <p class="planet-cat">Digital Art</p>
+              <p class="planet-lead">Imagination, set in motion.</p>
+              <p class="planet-detail">AI images, motion video, animation and characters.</p>
+              <ul class="planet-tags">
+                <li>AI art</li><li>Video</li><li>Animation</li>
+                <li><a class="explore" href="#">Explore →</a></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="planet planet-spiritual" id="spiritual">
+          <img class="planet-mini" src="svg/planet-3-spiritual.svg" alt="" width="900" height="1000">
+          <div class="planet-card">
+            <img class="planet-art" src="img/skills-card-3-spiritual.png" alt="" width="680" height="1360">
+            <div class="planet-body">
+              <span class="planet-num">03</span>
+              <h2 class="planet-name">Spiritual Planet</h2>
+              <p class="planet-cat">Spiritual Exploration</p>
+              <p class="planet-lead">Find your answers in symbols.</p>
+              <p class="planet-detail">Tarot, the I Ching, yin-yang and the five elements.</p>
+              <ul class="planet-tags">
+                <li>Tarot</li><li>I Ching</li><li>Five elements</li>
+                <li><a class="explore" href="#">Explore →</a></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="planet planet-lifestyle" id="lifestyle">
+          <img class="planet-mini" src="svg/planet-4-lifestyle.svg" alt="" width="900" height="1000">
+          <div class="planet-card">
+            <img class="planet-art" src="img/skills-card-4-lifestyle.png" alt="" width="680" height="1360">
+            <div class="planet-body">
+              <span class="planet-num">04</span>
+              <h2 class="planet-name">Lifestyle Planet</h2>
+              <p class="planet-cat">Lifestyle &amp; Art</p>
+              <p class="planet-lead">A little universe in everyday life.</p>
+              <p class="planet-detail">Desserts, crafts, plants, animals and travel.</p>
+              <ul class="planet-tags">
+                <li>Desserts</li><li>Crafts</li><li>Travel</li>
+                <li><a class="explore" href="#">Explore →</a></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- 底部：聯絡資訊 + 社群 -->
+  <footer>
+    <ul class="contact">
+      <li>
+        <img src="svg/Tel.svg" alt="電話" width="34" height="30">
+        <a href="tel:9999999999">9999999999</a>
+      </li>
+      <li>
+        <img src="svg/mail.svg" alt="電子郵件" width="40" height="30">
+        <a href="mailto:arola0003@gmail.com">arola0003@gmail.com</a>
+      </li>
+    </ul>
+
+    <ul class="social">
+      <li><a href="#" aria-label="LINE"><img src="svg/ling.svg" alt="" width="41" height="40"></a></li>
+      <li><a href="#" aria-label="Facebook"><img src="svg/FB.svg" alt="" width="41" height="40"></a></li>
+      <li><a href="#" aria-label="Instagram"><img src="svg/IG.svg" alt="" width="40" height="40"></a></li>
+      <li><a href="#" aria-label="Threads"><img src="svg/TD.svg" alt="" width="34" height="40"></a></li>
+    </ul>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

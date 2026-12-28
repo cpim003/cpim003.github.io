@@ -1,0 +1,772 @@
+/* ===== 色彩與字體變數 ===== */
+:root {
+  --sage:   #A8B8A0;  /* header */
+  --cream:  #FAF6EC;  /* main / footer 文字 */
+  --plum:   #6B6079;  /* footer */
+  --forest: #2F4A3C;  /* 文字 */
+  --gold:   #F6C767;  /* 星星 */
+  --coral:  #E8784A;  /* CTA 按鈕圓形箭頭底色 */
+  --font-display: "Bungee", "Lilita One", "Noto Sans TC", sans-serif;
+  --font-hand: "Handlee", "Noto Sans TC", cursive;
+  --font-label: "Lilita One", "Noto Sans TC", sans-serif;
+  --header-w: 350px;
+  --footer-h: 80px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0 auto;
+  max-width: 1280px;
+  display: grid;
+  grid-template-columns: var(--header-w) 1fr;
+  grid-template-rows: 1fr var(--footer-h);
+  background: var(--cream);
+  color: var(--forest);
+  font-family: "Ubuntu", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+img { display: block; }
+
+a:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ===== header（左側，貫穿整個高度） ===== */
+header {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  background: var(--sage) url("img/header.png") no-repeat left top / 100% 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 50px 0 40px 0;
+  overflow-y: auto;
+}
+
+.logo { align-self: center; }
+.logo img { width: 221px; height: 221px; }
+
+/* ===== nav：menu.svg 當底圖，上方疊透明連結 ===== */
+nav {
+  position: relative;
+  width: 270px;
+  aspect-ratio: 270 / 341;
+  margin: 84px 0 0 30px;
+  flex: none;
+}
+.menu-art { width: 100%; height: 100%; }
+
+nav a {
+  position: absolute;
+  left: 0;
+  width: 66%;
+  height: 10.5%;
+  border-radius: 6px;
+}
+nav a:hover,
+nav a[aria-current="page"] { background: rgba(250, 246, 236, .28); }
+nav a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.n1 { top: 0; }
+.n2 { top: 14%; }
+.n3 { top: 29.3%; }
+.n4 { top: 44.6%; }
+
+/* ===== 底部標語 ===== */
+.slogan {
+  order: 3;
+  position: relative;
+  margin: auto 0 0;
+  align-self: center;
+  padding: 0 4px 2px 22px;
+  font-size: 15px;
+  border-bottom: 1px solid #C2A56A;
+}
+.slogan .star {
+  position: absolute;
+  right: -30px;
+  top: 50%;
+  transform: translateY(-60%);
+  width: 24px;
+  height: 24px;
+}
+
+/* ===== main（聯絡合作頁面） ===== */
+main.contact-page {
+  grid-column: 2;
+  grid-row: 1;
+  background: var(--cream) url("img/main.png") no-repeat left top / cover;
+  overflow-y: auto;
+  padding: 36px 42px 32px;
+}
+
+.contact-container {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.contact-header {
+  margin-bottom: 28px;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.contact-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.15;
+  letter-spacing: .04em;
+  color: var(--cream);
+  -webkit-text-stroke: 2.5px var(--forest);
+  paint-order: stroke fill;
+  text-shadow:
+    -1px 1px 0 var(--forest),
+    -2px 2px 0 var(--forest),
+    -3px 3px 0 var(--forest),
+    -4px 4px 0 var(--forest);
+}
+
+.mug-mobile,
+.mug-tablet { display: none; }
+
+.contact-subtitle {
+  margin: 0 0 6px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--forest);
+}
+
+.contact-desc {
+  margin: 0;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--forest);
+}
+
+/* ===== 三大合作方案卡片（桌機：3 欄並排） ===== */
+.collab-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.collab-card {
+  position: relative;
+  border-radius: 16px;
+  background: #F6F1E3;
+  border: 1.5px solid #D5CCB8;
+  border-top-width: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 310px;
+  box-shadow: 0 4px 12px rgba(47, 74, 60, 0.05);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.collab-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(47, 74, 60, 0.1);
+}
+
+/* 各卡片頂部邊線與內建裝飾背景（若外部圖未載入時仍完美呈現設計稿視覺） */
+.card-01 {
+  border-top-color: #937BC9;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(203, 191, 232, 0.55) 0 62px, transparent 63px),
+    radial-gradient(circle at 15% 25%, rgba(169, 148, 219, 0.45) 0 14px, transparent 15px),
+    #F6F1E3;
+}
+.card-02 {
+  border-top-color: #E87A4D;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(245, 198, 173, 0.55) 0 62px, transparent 63px),
+    radial-gradient(circle at 15% 25%, rgba(235, 148, 108, 0.45) 0 14px, transparent 15px),
+    #F6F1E3;
+}
+.card-03 {
+  border-top-color: #4D7BE8;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(182, 206, 247, 0.55) 0 62px, transparent 63px),
+    radial-gradient(circle at 15% 25%, rgba(114, 156, 240, 0.45) 0 14px, transparent 15px),
+    #F6F1E3;
+}
+
+.card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.card-body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 20px 26px;
+}
+
+.card-num {
+  display: block;
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.card-01 .card-num { color: #7C63B8; }
+.card-02 .card-num { color: #D9683A; }
+.card-03 .card-num { color: #3A68D9; }
+
+.card-title {
+  margin: 0 0 8px;
+  font-weight: 700;
+  font-size: 14.5px;
+  line-height: 1.35;
+  color: var(--forest);
+}
+
+.card-lead {
+  margin: 0 0 26px;
+  font-weight: 700;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--forest);
+}
+
+.card-list {
+  margin: auto 0 0;
+  padding-left: 16px;
+  list-style: disc;
+  font-weight: 700;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--forest);
+}
+
+.card-list li + li {
+  margin-top: 4px;
+}
+
+/* 卡片右下角小星星裝飾 */
+.card-body::after {
+  content: "✦";
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  font-size: 14px;
+  line-height: 1;
+}
+.card-01 .card-body::after { color: #937BC9; }
+.card-02 .card-body::after { color: #E87A4D; }
+.card-03 .card-body::after { color: #4D7BE8; }
+
+/* ===== 底部行動呼籲區塊（桌機） ===== */
+.cta-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 4px 12px 0 36px;
+}
+
+.cta-main {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cta-prompt {
+  display: flex;
+  flex-direction: column;
+}
+
+.cta-text {
+  font-family: var(--font-label);
+  font-size: 26px;
+  line-height: 1.25;
+  color: var(--forest);
+}
+
+.cta-line-1 {
+  margin: 0;
+}
+
+.cta-line-2 {
+  margin: 2px 0 0 84px;
+}
+
+.cta-arrow-wrap {
+  margin: 4px 0 0 130px;
+  width: 155px;
+}
+
+.arrow-svg,
+.arrow-fallback {
+  width: 100%;
+  height: auto;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--forest);
+  color: var(--cream);
+  padding: 8px 10px 8px 24px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(47, 74, 60, 0.16);
+  transition: transform .2s ease, background-color .2s ease;
+}
+
+.cta-btn:hover {
+  background: #23382D;
+  transform: translateY(-2px);
+}
+
+.btn-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--coral);
+  color: #FFFFFF;
+  flex: none;
+}
+
+.btn-circle img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.btn-arrow-text {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.mug-desktop {
+  flex: none;
+  width: 120px;
+}
+.mug-desktop img {
+  width: 100%;
+  height: auto;
+}
+
+/* ===== footer ===== */
+footer {
+  grid-column: 2;
+  grid-row: 2;
+  background: var(--plum) url("img/footer.png") no-repeat left top / 100% 100%;
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px 0 44px;
+}
+
+.contact { display: flex; align-items: center; gap: 36px; }
+.contact li { display: flex; align-items: center; gap: 12px; }
+.contact a { font-size: 20px; letter-spacing: .02em; }
+.contact a:hover { text-decoration: underline; }
+
+.social { display: flex; align-items: center; gap: 24px; }
+.social img { height: 36px; width: auto; transition: transform .2s; }
+.social a:hover img { transform: translateY(-3px); }
+
+.menu-toggle { display: none; }
+
+
+/* =====================================================
+   平板（601–1024px）：上方列 + 漢堡選單 + 單欄卡片 + 左下馬克杯
+   ===================================================== */
+@media (max-width: 1024px) {
+  :root { --bar-h: 100px; --footer-h: 80px; }
+
+  body {
+    grid-template-columns: 1fr;
+    grid-template-rows: var(--bar-h) 1fr var(--footer-h);
+    height: 100vh;
+    height: 100dvh;
+  }
+  body.menu-open { overflow: hidden; }
+
+  /* --- 上方列 --- */
+  header {
+    grid-column: 1;
+    grid-row: 1;
+    position: relative;
+    z-index: 20;
+    height: var(--bar-h);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 44px 0 36px;
+    overflow: visible;
+  }
+  .logo { align-self: center; }
+  .logo img { width: 100px; height: 100px; }
+
+  .slogan {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    padding: 0 0 2px 22px;
+    font-size: 20px;
+    white-space: nowrap;
+  }
+
+  nav { display: none; }
+
+  /* --- 漢堡按鈕 --- */
+  .menu-toggle {
+    display: block;
+    position: absolute;
+    right: 44px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .menu-toggle span {
+    display: block;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--forest);
+    transition: transform .25s, opacity .2s;
+  }
+  .menu-toggle span + span { margin-top: 12px; }
+
+  /* --- 選單展開 --- */
+  header.is-open {
+    --logo-x: 142px;
+    --nav-x: 172px;
+    position: fixed;
+    inset: 0 0 var(--footer-h) 0;
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 64px 0 40px;
+    overflow-y: auto;
+  }
+  header.is-open .logo { align-self: flex-start; margin-left: var(--logo-x); }
+  header.is-open .logo img { width: 221px; height: 221px; }
+  header.is-open nav { display: block; margin: 130px 0 0 var(--nav-x); }
+  header.is-open .slogan {
+    order: 3;
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    align-self: center;
+    margin: auto 0 0;
+    padding-top: 30px;
+    font-size: 19px;
+  }
+  header.is-open .menu-toggle { top: calc(var(--bar-h) / 2); }
+  header.is-open .menu-toggle span:nth-child(1) { transform: translateY(15px) rotate(45deg); }
+  header.is-open .menu-toggle span:nth-child(2) { opacity: 0; }
+  header.is-open .menu-toggle span:nth-child(3) { transform: translateY(-15px) rotate(-45deg); }
+
+  /* --- 內容區（平板版） --- */
+  main.contact-page {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 36px 56px 48px;
+  }
+
+  .contact-header {
+    margin-bottom: 32px;
+  }
+
+  .contact-title {
+    font-size: 38px;
+  }
+
+  .contact-subtitle,
+  .contact-desc {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .collab-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    max-width: 540px;
+    margin: 0 auto 38px;
+  }
+
+  .collab-card {
+    min-height: 360px;
+  }
+
+  .card-body {
+    padding: 34px 44px 36px;
+  }
+
+  .card-num { font-size: 18px; margin-bottom: 10px; }
+  .card-title { font-size: 22px; margin-bottom: 10px; }
+  .card-lead { font-size: 21px; margin-bottom: 28px; }
+  .card-list { font-size: 20px; line-height: 1.6; padding-left: 24px; }
+
+  .card-body::after {
+    right: 26px;
+    bottom: 24px;
+    font-size: 22px;
+  }
+
+  /* 平板版底部 CTA 區塊：左下馬克杯 + 右側標語與按鈕 */
+  .cta-section {
+    padding: 8px 16px 0;
+    align-items: flex-end;
+    gap: 16px;
+  }
+
+  .mug-desktop { display: none; }
+  .mug-tablet {
+    display: block;
+    flex: none;
+    width: 110px;
+  }
+  .mug-tablet img {
+    width: 100%;
+    height: auto;
+  }
+
+  .cta-main {
+    align-items: center;
+    gap: 14px;
+  }
+
+  .cta-text {
+    font-size: 24px;
+  }
+
+  .cta-line-2 {
+    margin-left: 72px;
+  }
+
+  .cta-arrow-wrap {
+    margin-left: 16px;
+    width: 165px;
+  }
+
+  .cta-btn {
+    padding: 9px 10px 9px 22px;
+    font-size: 13px;
+  }
+
+  /* --- footer --- */
+  footer {
+    grid-column: 1;
+    grid-row: 3;
+    height: var(--footer-h);
+    padding: 0 24px;
+  }
+  .contact { gap: 32px; }
+  .contact li { gap: 10px; }
+  .contact a { font-size: 18px; }
+  .contact img[alt="電話"] { height: 28px; width: auto; }
+  .social { gap: 22px; }
+  .social img { height: 36px; }
+}
+
+
+/* =====================================================
+   手機（≤600px）：標題右側馬克杯 + 單欄卡片 + 全寬膠囊按鈕
+   ===================================================== */
+@media (max-width: 600px) {
+  :root { --bar-h: 70px; --footer-h: 100px; }
+
+  header { padding: 0 14px 0 0; }
+  .logo img { width: 70px; height: 70px; }
+  .slogan { font-size: 16px; padding-left: 20px; }
+
+  .menu-toggle { right: 14px; width: 36px; }
+  .menu-toggle span + span { margin-top: 9px; }
+
+  header.is-open {
+    --logo-x: calc(50% - 110px);
+    --nav-x: calc(50% - 87px);
+    padding: 28px 0 24px;
+  }
+  header.is-open .menu-toggle span:nth-child(1) { transform: translateY(12px) rotate(45deg); }
+  header.is-open .menu-toggle span:nth-child(3) { transform: translateY(-12px) rotate(-45deg); }
+  header.is-open nav { margin-top: 70px; }
+  header.is-open .slogan { font-size: 16px; }
+
+  /* --- 內容區（手機版） --- */
+  main.contact-page {
+    padding: 18px 22px 32px;
+  }
+
+  .contact-header {
+    margin-bottom: 22px;
+  }
+
+  .title-row {
+    margin-bottom: 8px;
+    padding-right: 12px;
+  }
+
+  .contact-title {
+    font-size: 25px;
+    -webkit-text-stroke-width: 1.8px;
+    text-shadow:
+      -1px 1px 0 var(--forest),
+      -2px 2px 0 var(--forest),
+      -3px 3px 0 var(--forest);
+  }
+
+  .mug-tablet,
+  .mug-desktop { display: none; }
+
+  .mug-mobile {
+    display: block;
+    width: 72px;
+    flex: none;
+  }
+  .mug-mobile img {
+    width: 100%;
+    height: auto;
+  }
+
+  .contact-subtitle,
+  .contact-desc {
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+
+  .contact-desc br {
+    display: none;
+  }
+
+  .collab-grid {
+    gap: 20px;
+    margin-bottom: 26px;
+  }
+
+  .collab-card {
+    min-height: 295px;
+  }
+
+  .card-body {
+    padding: 22px 22px 24px;
+  }
+
+  .card-num { font-size: 13px; margin-bottom: 6px; }
+  .card-title { font-size: 14px; margin-bottom: 8px; }
+  .card-lead { font-size: 14px; margin-bottom: 24px; }
+  .card-list { font-size: 13px; line-height: 1.7; padding-left: 16px; }
+
+  .card-body::after {
+    right: 18px;
+    bottom: 18px;
+    font-size: 16px;
+  }
+
+  /* 手機版底部 CTA：左側轉彎虛線箭頭 + 右側兩行大字 + 底部全寬膠囊按鈕 */
+  .cta-section {
+    padding: 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cta-main {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .cta-prompt {
+    position: relative;
+    padding-left: 56px;
+  }
+
+  .cta-text {
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  .cta-line-2 {
+    margin-left: 0;
+  }
+
+  .cta-arrow-wrap {
+    position: absolute;
+    left: -8px;
+    top: 4px;
+    margin: 0;
+    width: 82px;
+    transform: rotate(62deg);
+  }
+
+  .cta-btn {
+    width: 100%;
+    padding: 10px 12px 10px 28px;
+    font-size: 15px;
+  }
+
+  .btn-circle {
+    width: 38px;
+    height: 38px;
+  }
+
+  /* --- footer：兩列 --- */
+  footer {
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    padding: 0 10px;
+  }
+  .contact { gap: 22px; justify-content: center; }
+  .contact li { gap: 8px; }
+  .contact a { font-size: 14px; }
+  .contact img[alt="電話"] { height: 27px; }
+  .contact img[alt="電子郵件"] { height: 25px; width: auto; }
+  .social { gap: 24px; }
+  .social img { height: 30px; }
+}
+
+/* 減少動態偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle span, .social img, .collab-card, .cta-btn { transition: none; }
+}
